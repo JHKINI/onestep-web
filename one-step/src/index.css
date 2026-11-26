@@ -1946,3 +1946,73 @@ body {
   color: #aaa;
   cursor: not-allowed;
 }
+
+
+/* =============================================
+   시작하기 버튼 통일
+   - 홈 "고민 시작하기"(.home-button) 디자인을 기준으로
+   - "오늘의 한 걸음" 시작하기(.button-primary, 기존 스타일 없음)
+   - "이 행동으로 시작하기"(.shrink-start-button, 기존 검정색)
+   세 버튼을 같은 초록 입체 버튼으로 맞춘다.
+   ============================================= */
+.button-primary,
+.home-button,
+.shrink-start-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-width: 230px;
+  min-height: 54px;
+  padding: 17px 25px;
+
+  border: 0;
+  border-radius: 18px;
+
+  background: #9bc58f;
+  color: #fff;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+
+  cursor: pointer;
+  box-shadow: 0 5px 0 #789e6e;
+  transition: 0.15s ease;
+}
+
+.button-primary:hover,
+.home-button:hover,
+.shrink-start-button:hover:not(:disabled) {
+  background: #9bc58f;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #789e6e;
+}
+
+.button-primary:active,
+.home-button:active,
+.shrink-start-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #789e6e;
+}
+
+/* 비활성(선택 전) 상태: 같은 모양에 색만 연하게 */
+.shrink-start-button:disabled {
+  background: #dfe5d8;
+  color: #9aa092;
+  box-shadow: 0 5px 0 #c6cdbe;
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* 카드(form-panel) 안에서는 위 내용과 간격을 둔다 */
+.form-panel .button-primary {
+  margin-top: 28px;
+}
+
+/* 행동 줄이기 화면의 시작 버튼은 카드 폭에 맞춘다 */
+.shrink-start-button {
+  width: 100%;
+  margin-top: 18px;
+}

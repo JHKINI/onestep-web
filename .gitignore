@@ -12,6 +12,7 @@ backend/src/main/resources/application-local.properties
 backend/src/main/resources/application-local.yml
 .env
 .env.*
+!.env.example
 
 # ===== Frontend (React / Vite) =====
 one-step/node_modules/
@@ -39,3 +40,6 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# 배포용 압축본 보관 폴더
+_deploy/

@@ -3,7 +3,8 @@ FROM eclipse-temurin:17-jdk AS build
 WORKDIR /app
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
-RUN chmod +x mvnw && ./mvnw -q dependency:go-offline
+# Windows에서 압축한 경우 mvnw의 줄바꿈(CRLF) 때문에 실행이 안 되는 것을 방지
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw && ./mvnw -q dependency:go-offline
 COPY src src
 RUN ./mvnw -q clean package -DskipTests
 
@@ -11,6 +12,6 @@ RUN ./mvnw -q clean package -DskipTests
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
-# Render가 PORT 환경변수를 넣어준다 (application.properties의 server.port)
+# server.port=${PORT:8080}
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
