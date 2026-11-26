@@ -1,0 +1,46 @@
+name: onestep
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-change-me-onestep}
+      MYSQL_DATABASE: one_step
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/one_step?serverTimezone=UTC&characterEncoding=UTF-8&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD:-change-me-onestep}
+      # Gemini API 키 (필수). .env 에 넣어 주세요.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?.env 파일에 GEMINI_API_KEY 를 넣어 주세요}
+    # DB와 백엔드는 호스트에 열지 않고 web(nginx)을 통해서만 접근합니다.
+
+  web:
+    build:
+      context: ./one-step
+      args:
+        VITE_API_BASE_URL: ""
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${WEB_PORT:-8082}:80"
+
+volumes:
+  db_data:
